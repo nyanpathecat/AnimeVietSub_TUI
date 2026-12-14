@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	DefaultBaseURL = "https://animevietsub.sale"
+	DefaultBaseURL = "https://animevietsub.zone"
 	DefaultUA      = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 	MinReqInterval = 300 * time.Millisecond
 	DefaultTimeout = 10 * time.Second
@@ -21,7 +21,7 @@ const (
 	MaxRedirects   = 5
 )
 
-// Client cung cấp giao thức giao tiếp HTTP chuẩn với animevietsub.sale.
+// Client cung cấp giao thức giao tiếp HTTP chuẩn với animevietsub.zone.
 type Client struct {
 	baseURL     string
 	httpClient  *http.Client

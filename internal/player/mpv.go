@@ -60,7 +60,7 @@ func GetInstallInstructions() string {
 // Đặt flag "--" trước URL để ngăn injection tham số.
 func BuildMPVCommand(videoURL, title string) *exec.Cmd {
 	ua := "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-	referrer := "https://animevietsub.sale/"
+	referrer := "https://animevietsub.zone/"
 
 	args := []string{
 		"--really-quiet",

@@ -1,19 +1,19 @@
-# Tài Liệu Kỹ Thuật Hệ Thống API AnimeVietSub (animevietsub.nl)
+# Tài Liệu Kỹ Thuật Hệ Thống API AnimeVietSub (animevietsub.zone)
 
-Tài liệu này tổng hợp toàn bộ các API endpoints, cấu trúc dữ liệu và phương thức giao tiếp của website `https://animevietsub.nl/` được trích xuất và phân tích từ network traffic và client script.
+Tài liệu này tổng hợp toàn bộ các API endpoints, cấu trúc dữ liệu và phương thức giao tiếp của website `https://animevietsub.zone/` được trích xuất và phân tích từ network traffic và client script.
 
 ---
 
 ## 1. Tổng Quan Kiến Trúc Hệ Thống
 
-- **Base URL:** `https://animevietsub.nl` (hoặc `https://www.animevietsub.nl`)
+- **Base URL:** `https://animevietsub.zone` (hoặc `https://www.animevietsub.zone`)
 - **Kiến trúc dữ liệu:**
   - **Server-Side Rendering (SSR):** Dành cho trang chủ, trang chi tiết phim, trang danh mục và trang kết quả tìm kiếm (phục vụ SEO).
   - **AJAX / RPC Endpoints:** Phần lớn nằm dưới tiền tố `/ajax/...`, phục vụ các tính năng động (phát video, gợi ý tìm kiếm, lọc danh mục, bình luận, tương tác người dùng).
 - **Player CDN & Video Hosting:**
   - CDN Player chính: `https://storage.googleapiscdn.com`
   - Host bên thứ ba: `Abyssplayer`, `Google Drive`, `YouTube`
-- **Realtime Service:** Centrifugo v5 WebSocket tại `wss://rt.animevietsub.nl/connection/websocket`.
+- **Realtime Service:** Centrifugo v5 WebSocket tại `wss://rt.animevietsub.zone/connection/websocket`.
 
 ---
 
@@ -49,7 +49,7 @@ Tài liệu này tổng hợp toàn bộ các API endpoints, cấu trúc dữ li
 ### 3.1. Nhóm API Player & Streaming Video
 
 #### A. Dữ liệu Player mặc định tại Trang Xem Phim
-Khi người dùng truy cập trang `https://animevietsub.nl/phim/{slug}/tap-{ep}-{episodeId}.html`, mã HTML nhúng sẵn dữ liệu player trong biến JavaScript:
+Khi người dùng truy cập trang `https://animevietsub.zone/phim/{slug}/tap-{ep}-{episodeId}.html`, mã HTML nhúng sẵn dữ liệu player trong biến JavaScript:
 
 ```javascript
 window.PLAYER_DATA = {
@@ -58,7 +58,7 @@ window.PLAYER_DATA = {
   "title": "AnimeVsub",
   "link": "https://storage.googleapiscdn.com/player/{hash}?isFinal=1",
   "playTech": "iframe", // hoặc "api", "embed"
-  "img": "https://cdn.animevietsub.nl/data/banner/....webp",
+  "img": "https://cdn.animevietsub.zone/data/banner/....webp",
   "episode_id": "116019"
 };
 window._epHash = "_avEpuHLG6aYePa3LB2ataDciDjcRXV...";
@@ -68,7 +68,7 @@ window._epID = 116019;
 #### B. API Lấy Danh Sách Server Dự Phòng (Backup Servers)
 Gọi sau khi trang xem phim tải xong hoặc khi người dùng hover/click khu vực server list.
 
-- **Endpoint:** `POST https://animevietsub.nl/ajax/player`
+- **Endpoint:** `POST https://animevietsub.zone/ajax/player`
 - **Headers:**
   - `Content-Type: application/x-www-form-urlencoded; charset=UTF-8`
   - `X-Requested-With: XMLHttpRequest`
@@ -89,7 +89,7 @@ Gọi sau khi trang xem phim tải xong hoặc khi người dùng hover/click kh
   - `data-href`: Token mã hóa thông tin nguồn phát của server đó.
 
 #### C. API Lấy Nguồn Phát Từ Server Đã Chọn / Đổi Tập Phim
-- **Endpoint:** `POST https://animevietsub.nl/ajax/player`
+- **Endpoint:** `POST https://animevietsub.zone/ajax/player`
 - **Headers:**
   - `Content-Type: application/x-www-form-urlencoded; charset=UTF-8`
   - `X-Requested-With: XMLHttpRequest`
@@ -147,7 +147,7 @@ Gọi sau khi trang xem phim tải xong hoặc khi người dùng hover/click kh
 ### 3.2. Nhóm API Tìm Kiếm & Lọc Phim
 
 #### A. Gợi ý tìm kiếm nhanh (Search Suggestion)
-- **Endpoint:** `POST https://animevietsub.nl/ajax/suggest`
+- **Endpoint:** `POST https://animevietsub.zone/ajax/suggest`
 - **Headers:**
   - `Content-Type: application/x-www-form-urlencoded; charset=UTF-8`
   - `X-Requested-With: XMLHttpRequest`
@@ -158,9 +158,9 @@ Gọi sau khi trang xem phim tải xong hoặc khi người dùng hover/click kh
 - **Response Format:** `HTML Snippet` (danh sách thẻ `<li>`):
   ```html
   <li>
-    <a style="background-image: url('https://cdn.animevietsub.nl/data/poster/...jpg')" class="thumb" href="https://animevietsub.nl/phim/.../"></a>
+    <a style="background-image: url('https://cdn.animevietsub.zone/data/poster/...jpg')" class="thumb" href="https://animevietsub.zone/phim/.../"></a>
     <div class="ss-info">
-      <a href="https://animevietsub.nl/phim/.../" class="ss-title">Tên Phim</a>
+      <a href="https://animevietsub.zone/phim/.../" class="ss-title">Tên Phim</a>
       <p>Full VietSub</p>
     </div>
     <div class="clearfix"></div>
@@ -168,7 +168,7 @@ Gọi sau khi trang xem phim tải xong hoặc khi người dùng hover/click kh
   ```
 
 #### B. Lọc danh sách phim trang chủ theo Tab (Home Tab Filter)
-- **Endpoint:** `POST https://animevietsub.nl/ajax/item`
+- **Endpoint:** `POST https://animevietsub.zone/ajax/item`
 - **Headers:**
   - `Content-Type: application/x-www-form-urlencoded; charset=UTF-8`
   - `X-Requested-With: XMLHttpRequest`
@@ -194,19 +194,19 @@ Gọi sau khi trang xem phim tải xong hoặc khi người dùng hover/click kh
 
 ### 3.3. Nhóm Dữ Liệu Phim & Tập Phim (SSR Data)
 
-Trên trang chi tiết phim `https://animevietsub.nl/phim/{slug}-a{filmId}/`:
+Trên trang chi tiết phim `https://animevietsub.zone/phim/{slug}-a{filmId}/`:
 
 1. **Biến JavaScript toàn cục:**
    ```javascript
    filmInfo.filmID = parseInt('6076');
    filmInfo.title = "Tên Anime";
-   filmInfo.fullUrl = "https://animevietsub.nl/phim/.../";
+   filmInfo.fullUrl = "https://animevietsub.zone/phim/.../";
    ```
 2. **Metadata cấu trúc (JSON-LD):** Thẻ `<script type="application/ld+json">` chứa thông tin Schema `TVSeries` hoặc `Movie`.
 3. **Danh sách tập phim:** Thẻ `<ul class="list-episode">`:
    ```html
    <li class="episode">
-     <a href="https://animevietsub.nl/phim/.../tap-01-116019.html"
+     <a href="https://animevietsub.zone/phim/.../tap-01-116019.html"
         title="Tập 01"
         class="btn-episode episode-link"
         data-id="116019"
@@ -218,7 +218,7 @@ Trên trang chi tiết phim `https://animevietsub.nl/phim/{slug}-a{filmId}/`:
 
 ### 3.4. Hệ Thống API Bình Luận (Comments API)
 
-Tất cả các hành động bình luận đều giao tiếp qua endpoint: `https://animevietsub.nl/ajax/comment`
+Tất cả các hành động bình luận đều giao tiếp qua endpoint: `https://animevietsub.zone/ajax/comment`
 
 #### A. Lấy danh sách bình luận của phim / tập
 - **Method:** `GET`
@@ -242,7 +242,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
         "user_id": 12,
         "user_name": "username",
         "user_fullname": "Tên Hiển Thị",
-        "user_avatar": "https://cdn.animevietsub.nl/data/avatar/...jpg",
+        "user_avatar": "https://cdn.animevietsub.zone/data/avatar/...jpg",
         "content": "Nội dung bình luận...",
         "votes_up": 5,
         "votes_down": 0,
@@ -290,14 +290,14 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
 #### F. Lấy Token WebSocket Realtime
 - **Method:** `GET`
 - **Query Parameters:** `action=token`
-- **Response:** JSON chứa JWT token để xác thực với Centrifugo WebSocket: `wss://rt.animevietsub.nl/connection/websocket`.
+- **Response:** JSON chứa JWT token để xác thực với Centrifugo WebSocket: `wss://rt.animevietsub.zone/connection/websocket`.
 
 ---
 
 ### 3.5. Nhóm API Người Dùng, Tương Tác & Đánh Giá
 
 #### A. Đánh giá điểm phim (Rating)
-- **Endpoint:** `GET https://animevietsub.nl/ajax/rate`
+- **Endpoint:** `GET https://animevietsub.zone/ajax/rate`
 - **Query Parameters:**
   - `_fxAjax`: `1`
   - `_fxResponseType`: `json`
@@ -322,7 +322,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
   - Response: `{"status": 1}`
 
 #### C. User Hover Card (Xem tóm tắt thông tin người dùng)
-- **Endpoint:** `GET https://animevietsub.nl/ajax/user-card`
+- **Endpoint:** `GET https://animevietsub.zone/ajax/user-card`
 - **Query Parameters:** `uid={userId}`
 - **Response:**
   ```json
@@ -332,7 +332,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
       "user_id": 1,
       "fullname": "Osin",
       "handle": "Osin",
-      "avatar": "https://cdn.animevietsub.nl/data/avatar/user-1.gif",
+      "avatar": "https://cdn.animevietsub.zone/data/avatar/user-1.gif",
       "bio": "",
       "is_verified": false,
       "joined": "01/2020",
@@ -343,7 +343,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
   ```
 
 #### D. Danh sách Fan Cứng của phim
-- **Endpoint:** `GET https://animevietsub.nl/ajax/film-fans`
+- **Endpoint:** `GET https://animevietsub.zone/ajax/film-fans`
 - **Query Parameters:**
   - `film_id`: ID phim
   - `page`: Trang số
@@ -355,7 +355,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
     "fans": [
       {
         "profile_url": "/thanh-vien/123/",
-        "user_avatar": "https://cdn.animevietsub.nl/data/avatar/...",
+        "user_avatar": "https://cdn.animevietsub.zone/data/avatar/...",
         "user_name": "Username",
         "user_fullname": "Tên Hiển Thị",
         "valid_count": 45
@@ -375,7 +375,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
 ### 3.6. Nhóm API Báo Lỗi & Thông Báo Phụ
 
 #### A. Báo lỗi tập phim
-- **Endpoint:** `POST https://animevietsub.nl/ajax/report-error`
+- **Endpoint:** `POST https://animevietsub.zone/ajax/report-error`
 - **Headers:** `Content-Type: application/x-www-form-urlencoded; charset=UTF-8`
 - **Request Body:**
   - `film_id`: ID phim
@@ -385,7 +385,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
 - **Response Format:** `JSON` `{ "success": true, "message": "Báo lỗi thành công!" }`
 
 #### B. Thông báo riêng của tập phim
-- **Endpoint:** `POST https://animevietsub.nl/ajax/all`
+- **Endpoint:** `POST https://animevietsub.zone/ajax/all`
 - **Request Body:** `EpisodeMess=1&EpisodeID={episodeId}`
 - **Response:** `0` nếu không có thông báo, hoặc đoạn mã HTML hiển thị box thông báo.
 
@@ -396,7 +396,7 @@ Tất cả các hành động bình luận đều giao tiếp qua endpoint: `htt
 Để tránh bị chặn hoặc trả về lỗi, các request AJAX cần đính kèm các headers tiêu chuẩn:
 ```http
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
-Referer: https://animevietsub.nl/
+Referer: https://animevietsub.zone/
 X-Requested-With: XMLHttpRequest
 Content-Type: application/x-www-form-urlencoded; charset=UTF-8
 ```
